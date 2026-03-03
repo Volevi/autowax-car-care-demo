@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autowax Car Care – İzmit'in Premium Araç Bakım Merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #080808;
+      --dark: #111111;
+      --panel: #161616;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --white: #f5f0e8;
+      --off: #a89880;
+      --border: rgba(201,168,76,0.18);
+      --border-dim: rgba(255,255,255,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.3rem 6vw;
+      transition: background 0.4s, border-bottom 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(8,8,8,0.95);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .logo-main {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
+
+    .logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--off);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.5rem 1.3rem;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--white);
+      transition: 0.3s;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 10rem 6vw 5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-right {
+      position: relative;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .hero-right-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 70%),
+        linear-gradient(180deg, #161616 0%, #0d0d0d 100%);
+    }
+
+    .hero-right-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(201,168,76,0.03) 30px,
+        rgba(201,168,76,0.03) 31px
+      );
+    }
+
+    .hero-right-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .luxury-badge {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 0.5rem;
+      animation: fadeIn 0.8s ease both;
+    }
+
+    .luxury-badge::before,
+    .luxury-badge::after {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-desc {
+      color: var(--off);
+      font-size: 0.95rem;
+      max-width: 440px;
+      margin-top: 1.2rem;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.8rem 0;
+      animation: expandWidth 0.8s 0.3s ease both;
+    }
+
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 60px; }
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.8rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.22s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--border-dim);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: var(--white);
+    }
+
+    .btn-wa:hover { background: #1db954; transform: translateY(-2px); }
+
+    /* Rating card on right side */
+    .rating-card {
+      background: rgba(8,8,8,0.8);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem 2.2rem;
+      text-align: center;
+      width: 240px;
+      backdrop-filter: blur(10px);
+    }
+
+    .rating-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .rating-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .rating-stars { color: var(--gold); letter-spacing: 3px; font-size: 1.1rem; margin: 0.4rem 0; }
+    .rating-count { color: var(--off); font-size: 0.78rem; }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 6vw; }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    h2 em { font-style: italic; color: var(--gold); }
+
+    .section-desc {
+      color: var(--off);
+      font-size: 0.93rem;
+      max-width: 500px;
+      margin-top: 0.8rem;
+    }
+
+    /* ── SERVICES ── */
+    #hizmetler { background: var(--dark); }
+
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 5rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border-dim);
+      border: 1px solid var(--border-dim);
+    }
+
+    .service-item {
+      background: var(--dark);
+      padding: 2rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-item::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .service-item:hover { background: var(--panel); }
+    .service-item:hover::after { width: 100%; }
+
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .service-item h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .service-item p { color: var(--off); font-size: 0.83rem; line-height: 1.6; }
+
+    .services-aside {
+      position: sticky;
+      top: 8rem;
+    }
+
+    .aside-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      border-radius: 4px;
+      margin-top: 2rem;
+    }
+
+    .aside-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .aside-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .aside-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--off);
+      font-size: 0.86rem;
+    }
+
+    .aside-list li::before {
+      content: '—';
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── GALLERY ── */
+    #galeri { background: var(--black); }
+
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 6px;
+      margin-top: 3rem;
+    }
+
+    .g-item {
+      background: var(--panel);
+      border: 1px solid var(--border-dim);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .g-item.tall { grid-row: span 2; }
+    .g-item.wide { grid-column: span 2; }
+
+    .g-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--off);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .g-inner .gi { font-size: 1.8rem; opacity: 0.3; }
+
+    .g-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    }
+
+    /* ── REVIEWS ── */
+    #yorumlar { background: var(--panel); }
+
+    .reviews-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .review-card {
+      background: var(--dark);
+      border: 1px solid var(--border-dim);
+      padding: 2rem;
+      border-radius: 2px;
+      transition: border-color 0.25s;
+      position: relative;
+    }
+
+    .review-card:hover { border-color: var(--border); }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 0.5;
+      color: var(--gold);
+      opacity: 0.3;
+      margin-bottom: 1rem;
+    }
+
+    .review-card p { color: var(--off); font-size: 0.88rem; line-height: 1.75; }
+
+    .review-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-dim);
+    }
+
+    .av {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #8b6914);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--black);
+      flex-shrink: 0;
+    }
+
+    .av-name { font-weight: 600; font-size: 0.85rem; }
+    .av-meta { color: var(--off); font-size: 0.73rem; margin-top: 1px; }
+    .stars-sm { color: var(--gold); font-size: 0.75rem; letter-spacing: 1px; }
+
+    /* ── INFO ── */
+    #bilgi {
+      background: var(--dark);
+      border-top: 1px solid var(--border-dim);
+      border-bottom: 1px solid var(--border-dim);
+      padding: 4rem 6vw;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3rem;
+    }
+
+    .info-block {
+      border-left: 1px solid var(--border);
+      padding-left: 1.5rem;
+    }
+
+    .info-key {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-val {
+      font-size: 0.92rem;
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* ── HOURS ── */
+    .hours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .hour-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--off);
+      padding: 0.3rem 0;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .hour-row .day { font-weight: 500; color: var(--white); }
+    .hour-row .closed { color: #c0392b; }
+
+    /* ── CONTACT ── */
+    #iletisim { background: var(--black); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    .c-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      padding: 1.6rem;
+      border: 1px solid var(--border-dim);
+      border-radius: 2px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.22s, background 0.22s;
+      margin-bottom: 1rem;
+    }
+
+    .c-block:hover {
+      border-color: var(--border);
+      background: var(--panel);
+    }
+
+    .c-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 2px; }
+    .c-key { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.3rem; }
+    .c-val { font-size: 0.94rem; color: var(--white); }
+
+    .wa-c {
+      border-color: rgba(37,211,102,0.2);
+      background: rgba(37,211,102,0.04);
+    }
+
+    .wa-c:hover { border-color: rgba(37,211,102,0.45); }
+
+    .payment-badges {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .pay-badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--off);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .map-panel {
+      border: 1px solid var(--border-dim);
+      border-radius: 2px;
+      overflow: hidden;
+      height: 360px;
+    }
+
+    .map-panel iframe { width: 100%; height: 100%; border: none; display: block; filter: grayscale(1) invert(0.9); }
+
+    /* ── FLOATING WA ── */
+    .wa-fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 200;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: pulse-g 2.5s infinite;
+    }
+
+    .wa-fab:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 36px rgba(37,211,102,0.6);
+    }
+
+    @keyframes pulse-g {
+      0%,100% { box-shadow: 0 4px 24px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 40px rgba(37,211,102,0.65); }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border-dim);
+      padding: 3rem 6vw;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .footer-left { display: flex; flex-direction: column; gap: 0.3rem; }
+    .footer-logo-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; }
+    .footer-tagline { color: var(--off); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .footer-center {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--off);
+      font-size: 0.78rem;
+    }
+
+    .footer-center::before, .footer-center::after {
+      content: '';
+      display: block;
+      width: 20px; height: 1px;
+      background: var(--border);
+    }
+
+    .footer-links { display: flex; gap: 2rem; justify-content: flex-end; }
+    .footer-links a { color: var(--off); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 1000px) {
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .services-layout { grid-template-columns: 1fr; }
+      .services-aside { position: static; }
+      .reviews-row { grid-template-columns: 1fr; }
+      .info-row { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: rgba(8,8,8,0.98); padding: 1.5rem 6vw; gap: 1.2rem; border-bottom: 1px solid var(--border-dim); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .gallery-masonry { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-item.tall, .g-item.wide { grid-column: span 1; grid-row: span 1; }
+      .info-row { grid-template-columns: 1fr; }
+      section { padding: 5rem 6vw; }
+      .services-grid { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="logo">
+    <span class="logo-main">AUTOWAX</span>
+    <span class="logo-sub">Car Care · İzmit</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hizmetler">Hizmetler</a></li>
+    <li><a href="#galeri">Galeri</a></li>
+    <li><a href="#yorumlar">Yorumlar</a></li>
+    <li><a href="#bilgi">Saatler</a></li>
+    <li><a href="#iletisim" class="nav-cta">İletişim</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="luxury-badge">Premium Araç Bakım Merkezi</div>
+
+    <h1>Aracınız<br><em>Hak Ettiği</em><br>Bakımı<br>Alıyor</h1>
+
+    <p class="hero-desc">
+      İzmit'te yıllardır güven veren, detaylı temizlik ve koruma hizmetleriyle aracınızı showroom haline getiriyoruz.
+    </p>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-btns">
+      <a href="https://wa.me/902623352364" target="_blank" class="btn btn-gold">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Randevu Al
+      </a>
+      <a href="#hizmetler" class="btn btn-outline">Hizmetleri Keşfet →</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-right-pattern"></div>
+    <div class="hero-right-content">
+      <div class="rating-card">
+        <div class="rating-label">Google Puanı</div>
+        <div class="rating-num">4.7</div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">40 değerlendirme</div>
+      </div>
+
+      <div class="hero-tags">
+        <span class="tag">PPF</span>
+        <span class="tag">Pasta Cila</span>
+        <span class="tag">Detaylı Temizlik</span>
+        <span class="tag">Boyasız Göçük</span>
+        <span class="tag">Koltuk Temizliği</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="eyebrow">Uzmanlık Alanlarımız</div>
+  <h2>Sunduğumuz<br><em>Hizmetler</em></h2>
+
+  <div class="services-layout reveal">
+    <div class="services-aside">
+      <p class="section-desc">
+        Her aracı bir sanat eseri gibi ele alıyoruz. Uzman ekibimiz ve kaliteli ürünlerimizle en kapsamlı araç bakım hizmetini sunuyoruz.
+      </p>
+      <div class="aside-card">
+        <h3>Neden <em style="color:var(--gold)">Autowax?</em></h3>
+        <ul class="aside-list">
+          <li>Yıllarca süren uzmanlık ve deneyim</li>
+          <li>Kaliteli ve markalı ürün kullanımı</li>
+          <li>Güler yüzlü ve dürüst hizmet</li>
+          <li>Düzenli müşteri memnuniyeti</li>
+          <li>Kurumsal araç bakım paketleri</li>
+          <li>Banka & kredi kartı kabul</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-num">01</div>
+        <h3>Detaylı İç & Dış Temizlik</h3>
+        <p>Her köşe özenle temizlenir. İç mekan, koltuklar, havalandırma deliği ve tüm dış yüzeyler.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">02</div>
+        <h3>PPF (Paint Protection Film)</h3>
+        <p>Boya koruma filmi ile aracınızın lakesini çiziklerden ve çevre etkilerinden koruyun.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">03</div>
+        <h3>Pasta & Cila</h3>
+        <p>Boya yüzeyindeki mikro çizikleri giderin, araç lakını restore edin ve parlaklığı geri kazandırın.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">04</div>
+        <h3>Boyasız Göçük Düzeltme</h3>
+        <p>Boya yapmaya gerek kalmadan karoser göçüklerini profesyonel ekipmanlarla düzeltin.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">05</div>
+        <h3>Koltuk & Döşeme Temizliği</h3>
+        <p>Derin kir ve lekeleri gideren özel temizleme yöntemleriyle döşemeleriniz yenileniyor.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-num">06</div>
+        <h3>Kurumsal Araç Bakımı</h3>
+        <p>Şirket filolarına özel periyodik temizlik ve bakım paketleri, avantajlı fiyatlarla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERİ -->
+<section id="galeri">
+  <div class="eyebrow">Çalışmalarımız</div>
+  <h2>Galeri</h2>
+  <p class="section-desc" style="margin-bottom:0;">Öncesi ve sonrasıyla müşterilerimizin araçları.</p>
+
+  <div class="gallery-masonry reveal">
+    <div class="g-item tall">
+      <div class="g-shine"></div>
+      <div class="g-inner"><span class="gi">🚗</span><span>Fotoğraf Ekle</span></div>
+    </div>
+    <div class="g-item wide">
+      <div class="g-shine"></div>
+      <div class="g-inner"><span class="gi">✨</span><span>Fotoğraf Ekle</span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-shine"></div>
+      <div class="g-inner"><span class="gi">💎</span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-shine"></div>
+      <div class="g-inner"><span class="gi">🛡️</span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-shine"></div>
+      <div class="g-inner"><span class="gi">🪣</span></div>
+    </div>
+    <div class="g-item">
+      <div class="g-shine"></div>
+      <div class="g-inner"><span class="gi">🏆</span></div>
+    </div>
+  </div>
+
+  <p style="color:var(--off); font-size:0.78rem; margin-top:1rem; text-align:center;">
+    * Kendi fotoğraflarınızı eklemek için <code style="color:var(--gold)">&lt;img&gt;</code> etiketini kullanın.
+  </p>
+</section>
+
+<!-- YORUMLAR -->
+<section id="yorumlar">
+  <div class="eyebrow">Müşteri Görüşleri</div>
+  <h2>Ne Diyorlar?</h2>
+
+  <div class="reviews-row reveal">
+    <div class="review-card">
+      <div class="quote-mark">"</div>
+      <p>Harika hizmet! Detaylı temizlik ve aracını korumak isteyenler için kesinlikle tavsiye ederim. PPF konusunda muazzam bir iş çıkarıyorlar. Erhan Beyin ustalığı kadar iletişimi de mükemmel.</p>
+      <div class="review-footer">
+        <div class="av">MÇ</div>
+        <div>
+          <div class="av-name">Prof. Dr. Murat Çolak</div>
+          <div class="av-meta">6 ay önce · Google</div>
+          <div class="stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="quote-mark">"</div>
+      <p>Yaklaşık 1-2 senedir düzenli olarak arabamı Autowax İzmit'te yıkatırım. Serkan Bey kendi işletmesini bizzat yönetiyor. Çalışan tüm arkadaşlar yıkama ve detaylı temizliği özenle yapıyorlar.</p>
+      <div class="review-footer">
+        <div class="av">YY</div>
+        <div>
+          <div class="av-name">Yusuf Yayla</div>
+          <div class="av-meta">2 yıl önce · Yerel Rehber</div>
+          <div class="stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="quote-mark">"</div>
+      <p>Boyasız göçük, pasta cila, koltuk temizliği ve detaylı temizlikte müthiş bir iş çıkardılar. Çok kaliteli ve dürüst ustalar. Kesinlikle tavsiye ederim.</p>
+      <div class="review-footer">
+        <div class="av">AD</div>
+        <div>
+          <div class="av-name">Ali Dugan</div>
+          <div class="av-meta">1 yıl önce · Google</div>
+          <div class="stars-sm">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BİLGİ BANDI -->
+<div id="bilgi">
+  <div class="info-row reveal">
+    <div class="info-block">
+      <div class="info-key">Adres</div>
+      <div class="info-val">Sanayi, İzmit / Kocaeli</div>
+    </div>
+    <div class="info-block">
+      <div class="info-key">Telefon</div>
+      <div class="info-val">+90 262 335 23 64</div>
+    </div>
+    <div class="info-block">
+      <div class="info-key">Google Puanı</div>
+      <div class="info-val">4.7 ★ · 40 Yorum</div>
+    </div>
+    <div class="info-block">
+      <div class="info-key">Ödeme</div>
+      <div class="info-val">Banka & Kredi Kartı</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 3rem;">
+    <div class="eyebrow" style="margin-bottom:1.5rem;">Çalışma Saatleri</div>
+    <div class="hours-grid reveal">
+      <div class="hour-row"><span class="day">Pazartesi</span><span>09:00 – 18:00</span></div>
+      <div class="hour-row"><span class="day">Salı</span><span>09:00 – 18:00</span></div>
+      <div class="hour-row"><span class="day">Çarşamba</span><span>09:00 – 18:00</span></div>
+      <div class="hour-row"><span class="day">Perşembe</span><span>09:00 – 18:00</span></div>
+      <div class="hour-row"><span class="day">Cuma</span><span>09:00 – 18:00</span></div>
+      <div class="hour-row"><span class="day">Cumartesi</span><span>09:00 – 18:00</span></div>
+      <div class="hour-row"><span class="day">Pazar</span><span class="closed">Kapalı</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="eyebrow">Bize Ulaşın</div>
+  <h2>İletişim &<br><em>Konum</em></h2>
+
+  <div class="contact-grid reveal">
+    <div>
+      <a href="https://wa.me/902623352364" target="_blank" class="c-block wa-c">
+        <span class="c-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </span>
+        <div>
+          <div class="c-key">WhatsApp ile Yaz</div>
+          <div class="c-val">+90 262 335 23 64</div>
+        </div>
+      </a>
+
+      <a href="tel:+902623352364" class="c-block">
+        <span class="c-icon">📞</span>
+        <div>
+          <div class="c-key">Telefon</div>
+          <div class="c-val">+90 262 335 23 64</div>
+        </div>
+      </a>
+
+      <div class="c-block" style="cursor:default;">
+        <span class="c-icon">📍</span>
+        <div>
+          <div class="c-key">Adres</div>
+          <div class="c-val">Sanayi Mahallesi, İzmit / Kocaeli</div>
+        </div>
+      </div>
+
+      <div class="c-block" style="cursor:default;">
+        <span class="c-icon">🕘</span>
+        <div>
+          <div class="c-key">Çalışma Saatleri</div>
+          <div class="c-val">Pzt–Cmt: 09:00–18:00 &nbsp;|&nbsp; Pazar Kapalı</div>
+        </div>
+      </div>
+
+      <div class="payment-badges">
+        <div class="pay-badge">💳 Banka Kartı</div>
+        <div class="pay-badge">💳 Kredi Kartı</div>
+      </div>
+
+      <a href="https://maps.app.goo.gl/LnySCTD9aDRCtqsD8" target="_blank" class="btn btn-gold" style="margin-top:1.5rem; display:inline-flex;">
+        🗺️ Google Haritalar'da Aç
+      </a>
+    </div>
+
+    <div class="map-panel">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.0!2d29.9300!3d40.7700!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zQXV0b3dheA!5e0!3m2!1str!2str!4v1"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Autowax Car Care Konumu">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    <div class="footer-logo-text">AUTOWAX</div>
+    <div class="footer-tagline">Car Care · İzmit, Kocaeli</div>
+  </div>
+  <div class="footer-center">© 2025 Autowax Car Care</div>
+  <div class="footer-links">
+    <a href="#hizmetler">Hizmetler</a>
+    <a href="#yorumlar">Yorumlar</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+</footer>
+
+<!-- FAB WhatsApp -->
+<a href="https://wa.me/902623352364" target="_blank" class="wa-fab" title="WhatsApp ile Ulaşın">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hamburger
+  const ham = document.getElementById('hamburger');
+  const nav = document.getElementById('navLinks');
+  ham.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Reveal on scroll
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
